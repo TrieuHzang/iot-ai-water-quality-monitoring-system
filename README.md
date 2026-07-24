@@ -10,7 +10,7 @@ An AI-powered IoT water quality monitoring and intelligent pumping system integr
 ---
 
 <p align="center">
-  <img src="docs/prototype.png" alt="AI Water Quality Monitoring System" width="850px">
+  <img src="docs/prototype.png" alt="AI Water Quality Monitoring System" width="700px">
   <br>
   <em>Figure 1: Completed hardware prototype of the AI Water Quality Monitoring System</em>
 </p>
@@ -171,7 +171,7 @@ The complete monitoring process combines embedded sensing, IoT communication, an
 ---
 
 <p align="center">
-  <img src="docs/algorithm.png" alt="System Algorithm" width="700px">
+  <img src="docs/algorithm.png" alt="System Algorithm" width="550px">
   <br>
   <em>Figure 5: Overall monitoring and control algorithm implemented in the embedded system.</em>
 </p>
@@ -194,7 +194,7 @@ If abnormal water quality is detected, the STM32 activates the water pump to imp
 ---
 
 <p align="center">
-  <img src="docs/pump_flowchart.png" alt="Pump Flowchart" width="650px">
+  <img src="docs/pump_flowchart.png" alt="Pump Flowchart" width="450px">
   <br>
   <em>Figure 6: Automatic pump control flowchart.</em>
 </p>
@@ -203,78 +203,82 @@ If abnormal water quality is detected, the STM32 activates the water pump to imp
 
 ## Artificial Intelligence Workflow
 
-Unlike conventional threshold-based monitoring systems, this project incorporates a Machine Learning model to predict future water quality.
+Unlike conventional threshold-based monitoring systems, this project incorporates a Machine Learning model to evaluate water quality conditions from sensor data.
 
-The AI workflow consists of four major stages:
+The AI workflow consists of four main stages:
 
-### Data Collection
+```text
+Sensor Measurements
+        │
+        ▼
+Dataset Generation
+        │
+        ▼
+Data Preprocessing
+        │
+        ▼
+Model Training
+        │
+        ▼
+Model Evaluation
+        │
+        ▼
+Real-Time Prediction
+```
 
-The Raspberry Pi 5 continuously receives sensor measurements from the STM32 and stores them for future analysis.
+### Data Collection and Dataset Generation
 
-Collected parameters include:
+The Raspberry Pi 5 receives water quality measurements collected by the embedded system. The sensor values are organized and stored in the `water_measurements.csv` dataset for machine learning development.
 
-- TDS
-- Turbidity
-- Water Level
-- Timestamp
+The dataset includes parameters such as:
 
----
+- TDS value
+- Turbidity value
+- Water level
+- Pump status
+- Water quality classification
+- Measurement timestamp
 
 <p align="center">
-  <img src="docs/data_collection.png" alt="Data Collection" width="750px">
+  <img src="docs/dataset.png" alt="Water Quality Dataset" width="550px">
   <br>
-  <em>Figure 7: Sensor data collection process on Raspberry Pi 5.</em>
-</p>
-
----
-
-### Dataset Generation
-
-The collected sensor values are organized into a structured dataset for machine learning.
-
-The dataset contains historical measurements that represent different water quality conditions and operating scenarios.
-
-<p align="center">
-  <img src="docs/dataset.png" alt="Dataset" width="800px">
-  <br>
-  <em>Figure 8: Water quality dataset used for AI model training.</em>
+  <em>Figure 7: The water_measurements.csv dataset used for AI model training.</em>
 </p>
 
 ---
 
 ### AI Model Training
 
-The dataset is preprocessed and used to train the machine learning model on the Raspberry Pi 5.
+The collected dataset is preprocessed and used to train the machine learning model on the Raspberry Pi 5.
 
 The training process includes:
 
-- Data preprocessing
-- Feature normalization
-- Model training
-- Performance evaluation
-
-The trained model is exported for real-time inference.
+- Loading the sensor dataset
+- Cleaning and preprocessing data
+- Selecting input features
+- Splitting training and testing data
+- Training the machine learning model
+- Evaluating prediction performance
+- Saving the trained model for deployment
 
 <p align="center">
-  <img src="docs/training.png" alt="Training Process" width="850px">
+  <img src="docs/training.png" alt="AI Model Training" width="850px">
   <br>
-  <em>Figure 9: Machine learning model training on Raspberry Pi 5.</em>
+  <em>Figure 8: Machine learning model training and real-time execution on Raspberry Pi 5.</em>
 </p>
 
 ---
 
-### AI Deployment
+### AI Model Deployment
 
-After training, the AI model is deployed on the Raspberry Pi 5 for real-time prediction.
+After training, the AI model is deployed on the Raspberry Pi 5 to analyze incoming sensor measurements.
 
-The deployed model continuously analyzes incoming sensor measurements and estimates future water quality trends.
-
-Prediction results are transmitted to the embedded controller to support intelligent pump operation.
+The deployed model predicts the water quality condition and supports the monitoring and warning process. The STM32 remains responsible for real-time sensor acquisition and pump control.
 
 <p align="center">
   <img src="docs/ai_model.png" alt="AI Model Deployment" width="850px">
   <br>
-  <em>Figure 10: AI model deployment for real-time water quality prediction.</em>
+  <em>Figure 9: Project directory and files used to deploy the AI model on Raspberry Pi 5.</em>
 </p>
 
 ---
