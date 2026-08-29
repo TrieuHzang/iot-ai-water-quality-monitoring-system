@@ -1,13 +1,17 @@
+<p align="center">
+  <img src="https://hits.sh/github.com/TrieuHzang/iot-ai-water-quality-monitoring-system.svg?label=Repo%20Traffic&color=0e75b6" alt="Repo Traffic">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/language-C%20%7C%20Python-brightgreen" alt="Language">
+  <img src="https://img.shields.io/badge/platform-STM32%20%7C%20ESP32%20%7C%20Raspberry%20Pi%205-brightgreen" alt="Platform">
+  <img src="https://img.shields.io/badge/AI-TensorFlow%20Lite-brightgreen" alt="AI">
+  <img src="https://img.shields.io/badge/cloud-Blynk-brightgreen" alt="Cloud">
+</p>
+
 # IoT AI Water Quality Monitoring System (AI & IoT Integration)
 
-[![Platform](https://img.shields.io/badge/Platform-STM32%20%7C%20ESP32%20%7C%20Raspberry%20Pi%205-blue.svg)](https://github.com)
-[![Framework](https://img.shields.io/badge/Framework-Blynk%20%7C%20TensorFlow%20Lite-green.svg)](https://github.com)
-[![Language](https://img.shields.io/badge/Language-C%20%7C%20Python%20%7C%20Arduino-orange.svg)](https://github.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 An AI-powered IoT water quality monitoring and intelligent pumping system integrating **STM32**, **ESP32**, **Raspberry Pi 5**, **Machine Learning**, and **Blynk IoT Cloud** for real-time industrial water quality monitoring and automated control.
-
----
 
 <p align="center">
   <img src="docs/prototype.png" alt="AI Water Quality Monitoring System" width="700px">
@@ -79,45 +83,10 @@ This project demonstrates the integration of **STM32**, **ESP32**, **Raspberry P
   - AI-assisted decision making
   - Automatic response to abnormal conditions
 
----
 
 ## System Architecture
 
 The system operates on a three-layer intelligent IoT architecture:
-
-```text
-            [ Smartphone ]
-                   │
-            Blynk Dashboard
-                   │
-              Blynk Cloud
-                   │
-                Wi-Fi
-                   │
-              ESP32 Gateway
-        ├── Wi-Fi Communication
-        ├── UART Communication
-        └── Blynk Synchronization
-                   │
-                  UART
-                   │
-         STM32 Main Controller
-    ├── TDS Sensor
-    ├── Turbidity Sensor
-    ├── Water Level Sensor
-    ├── Water Pump
-    └── LCD Display
-                   │
-                   ▼
-           Raspberry Pi 5
-      ├── Dataset Collection
-      ├── Data Preprocessing
-      ├── AI Model Training
-      ├── Water Quality Prediction
-      └── Intelligent Decision Support
-```
-
----
 
 <p align="center">
   <img src="docs/system_architecture.png" alt="System Architecture" width="850px">
@@ -125,7 +94,6 @@ The system operates on a three-layer intelligent IoT architecture:
   <em>Figure 2: Overall architecture of the AI-based IoT water quality monitoring system.</em>
 </p>
 
----
 
 ## Hardware Design
 
@@ -137,7 +105,6 @@ The embedded hardware consists of three processing units:
 
 Environmental sensors continuously monitor water conditions and transmit measurements to the STM32. The processed data is simultaneously uploaded to the Blynk Cloud and forwarded to the Raspberry Pi for AI processing.
 
----
 
 <p align="center">
   <img src="docs/schematic.png" alt="Schematic Diagram" width="850px">
@@ -145,15 +112,12 @@ Environmental sensors continuously monitor water conditions and transmit measure
   <em>Figure 3: Electrical schematic of the AI Water Quality Monitoring System.</em>
 </p>
 
----
-
 <p align="center">
   <img src="docs/wiring.png" alt="Hardware Wiring" width="850px">
   <br>
   <em>Figure 4: Hardware wiring diagram showing the interconnection between STM32, ESP32, Raspberry Pi 5, sensors, and actuators.</em>
 </p>
 
----
 ## System Workflow
 
 The complete monitoring process combines embedded sensing, IoT communication, and artificial intelligence to achieve intelligent water quality management.
@@ -168,15 +132,12 @@ The complete monitoring process combines embedded sensing, IoT communication, an
 8. The STM32 controls the pump according to both sensor readings and AI prediction results.
 9. Users can remotely monitor the entire system through the Blynk mobile application.
 
----
 
 <p align="center">
   <img src="docs/algorithm.png" alt="System Algorithm" width="550px">
   <br>
   <em>Figure 5: Overall monitoring and control algorithm implemented in the embedded system.</em>
 </p>
-
----
 
 ## Automatic Pump Control
 
@@ -191,7 +152,6 @@ The control logic considers:
 
 If abnormal water quality is detected, the STM32 activates the water pump to improve water circulation and maintain stable water conditions.
 
----
 
 <p align="center">
   <img src="docs/pump_flowchart.png" alt="Pump Flowchart" width="450px">
@@ -199,32 +159,10 @@ If abnormal water quality is detected, the STM32 activates the water pump to imp
   <em>Figure 6: Automatic pump control flowchart.</em>
 </p>
 
----
 
 ## Artificial Intelligence Workflow
 
 Unlike conventional threshold-based monitoring systems, this project incorporates a Machine Learning model to evaluate water quality conditions from sensor data.
-
-The AI workflow consists of four main stages:
-
-```text
-Sensor Measurements
-        │
-        ▼
-Dataset Generation
-        │
-        ▼
-Data Preprocessing
-        │
-        ▼
-Model Training
-        │
-        ▼
-Model Evaluation
-        │
-        ▼
-Real-Time Prediction
-```
 
 ### Data Collection and Dataset Generation
 
@@ -245,7 +183,6 @@ The dataset includes parameters such as:
   <em>Figure 7: The water_measurements.csv dataset used for AI model training.</em>
 </p>
 
----
 
 ### AI Model Training
 
@@ -267,7 +204,6 @@ The training process includes:
   <em>Figure 8: Machine learning model training and real-time execution on Raspberry Pi 5.</em>
 </p>
 
----
 
 ### AI Model Deployment
 
@@ -281,7 +217,6 @@ The deployed model predicts the water quality condition and supports the monitor
   <em>Figure 9: Project directory and files used to deploy the AI model on Raspberry Pi 5.</em>
 </p>
 
----
 
 ## Blynk IoT Dashboard
 
@@ -301,8 +236,6 @@ Users can remotely monitor:
   <em>Figure 10: Blynk dashboard for real-time monitoring of water quality parameters.</em>
 </p>
 
----
-
 ### Example Datastreams
 
 | Virtual Pin | Description |
@@ -313,7 +246,6 @@ Users can remotely monitor:
 | V3 | Pump Status |
 | V4 | AI Prediction |
 
----
 
 ## AI Performance Evaluation
 
@@ -331,7 +263,6 @@ Evaluation metrics include:
   <em>Figure 11: Performance evaluation of the trained AI model.</em>
 </p>
 
----
 
 ## Prediction Results
 
@@ -345,42 +276,44 @@ The prediction output assists the embedded controller in determining whether aut
   <em>Figure 12: Real-time prediction results generated by the AI model.</em>
 </p>
 
----
 ## Machine Learning Pipeline
 
 The artificial intelligence module follows a complete machine learning workflow, transforming raw sensor measurements into intelligent water quality predictions.
 
+## Machine Learning Pipeline
+
+The AI module processes sensor data and produces water quality predictions.
+
 ```text
 Water Sensors
-      │
-      ▼
- Data Collection
-      │
-      ▼
- Dataset Generation
-      │
-      ▼
- Data Preprocessing
-      │
-      ▼
- Machine Learning Training
-      │
-      ▼
- Model Evaluation
-      │
-      ▼
- Trained AI Model
-      │
-      ▼
- Real-Time Prediction
-      │
-      ▼
- Intelligent Pump Control
+     |
+     v
+Data Collection
+     |
+     v
+Dataset Generation
+     |
+     v
+Data Preprocessing
+     |
+     v
+Model Training
+     |
+     v
+Model Evaluation
+     |
+     v
+Trained Model
+     |
+     v
+Real Time Prediction
+     |
+     v
+Pump Control
 ```
 
 The Raspberry Pi 5 performs the complete AI pipeline independently from the embedded controller, allowing the STM32 to focus on deterministic real-time control while the AI module provides intelligent decision support.
 
----
 
 ## Development Environment
 
@@ -405,8 +338,6 @@ The Raspberry Pi 5 performs the complete AI pipeline independently from the embe
 - Blynk IoT
 - ESP32 Wi-Fi
 - UART Communication
-
----
 
 ## Software Libraries
 
@@ -435,8 +366,6 @@ joblib
 matplotlib
 ```
 
----
-
 ## Getting Started
 
 ### 1. STM32 Firmware
@@ -445,7 +374,6 @@ matplotlib
 - Build the project.
 - Flash the firmware to the STM32 board.
 
----
 
 ### 2. ESP32 Firmware
 
@@ -461,8 +389,6 @@ char pass[] = "YOUR_WIFI_PASSWORD";
 ```
 
 Upload the firmware to the ESP32.
-
----
 
 ### 3. Raspberry Pi AI Module
 
@@ -490,8 +416,6 @@ Run the prediction program.
 python predict.py
 ```
 
----
-
 ## Experimental Results
 
 The completed prototype successfully demonstrates:
@@ -509,7 +433,6 @@ The completed prototype successfully demonstrates:
 
 The experimental results show that integrating artificial intelligence with embedded systems improves the ability to predict water quality trends and enables more efficient automatic water circulation than conventional threshold-based control.
 
----
 
 ## Applications
 
@@ -524,8 +447,6 @@ The proposed system can be applied to:
 - Intelligent Pump Control
 - AI-based Environmental Prediction
 - Educational AIoT Projects
-
----
 
 ## Future Improvements
 
@@ -543,8 +464,6 @@ Future enhancements may include:
 - Edge AI optimization using TensorFlow Lite.
 - OTA firmware updates.
 - Digital Twin integration for smart water management.
-
----
 
 ## Repository Highlights
 
@@ -566,20 +485,17 @@ This project demonstrates practical experience in:
 - Smart Environmental Monitoring
 - AIoT System Design
 
----
+## Contact & Support
 
-## Author
+**Trieu Ha Giang** - Embedded Systems Engineering Student
 
-**TrieuHzang**
+```text
+Thank you for visiting this repository.
+If you have any questions or feedback about the embedded system, AI module, or hardware integration, feel free to reach out directly.
+```
 
-Embedded Systems • AI • IoT • STM32 • ESP32 • Raspberry Pi
+**My contact:**
 
-GitHub: https://github.com/TrieuHzang
-
----
-
-## License
-
-This project is released under the MIT License.
-
-Feel free to use this project for educational, research, and non-commercial purposes.
+[![Email](https://img.shields.io/badge/Email-trieuhagiang1312%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:trieuhagiang1312@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-TrieuHzang-181717?style=flat&logo=github&logoColor=white)](https://github.com/TrieuHzang)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-haazangg-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/haazangg/)
