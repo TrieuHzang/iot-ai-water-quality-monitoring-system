@@ -35,8 +35,6 @@ Compared with conventional embedded monitoring systems, this project combines **
 
 This project demonstrates the integration of **STM32**, **ESP32**, **Raspberry Pi 5**, **Machine Learning**, and **IoT technologies** into a practical intelligent monitoring system.
 
----
-
 ## Key Features
 
 - **Real-Time Water Quality Monitoring**
